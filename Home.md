@@ -26,3 +26,17 @@ Possible metrics (absolute practical significance level in parenthesis):
 -  **Gross conversion:** number of user-ids to complete checkout and enroll in the free trial divided by number of unique cookies to click the "Start free trial" button. (dmin= 0.01)
 -  **Retention:** number of user-ids to remain enrolled past the 14-day boundary (and thus make at least one payment) divided by number of user-ids to complete checkout. (dmin=0.01)
 -  **Net conversion:** number of user-ids to remain enrolled past the 14-day boundary (and thus make at least one payment) divided by the number of unique cookies to click the "Start free trial" button. (dmin= 0.0075)
+
+### Invariant Metrics Selected
+
+- **Number of cookies:** this is not expected to change since the warning message appears after sign-in in the home page.
+
+- **Number of clicks:** this is not expected to change since the warning message appears after click the "Start free trial" button.
+
+- **Click-through-probability:** the same argument as the ones mentioned before.
+
+### Evaluation Metrics Selected
+
+- **Gross conversion:** this is sensible by definition to the change we are testing.
+
+- **Net conversion:** this is essential to track since we want to test in the end if students, after reading the warning message, find clearer expectations on the course and so reducing the number of frustrated students.
