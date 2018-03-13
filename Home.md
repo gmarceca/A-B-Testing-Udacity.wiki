@@ -17,7 +17,7 @@ The unit of diversion is a cookie, although if the student enrolls in the free t
 # Experiment Design
 
 ## Metric Choice
-Given the following possible metrics:
+Given the following metrics (with the absolute practical significance level in parenthesis):
 
 -  Number of cookies: number of unique cookies to view the course overview page. (dmin=3000)
 -  Number of user-ids: number of users who enroll in the free trial. (dmin=50)
