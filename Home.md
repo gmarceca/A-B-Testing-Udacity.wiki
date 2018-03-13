@@ -12,4 +12,4 @@ In this experiment we tested the following change: Students who clicked "start f
 
 The hypothesis was that this might set clearer expectations for students upfront, thus reducing the number of frustrated students who left the free trial because they didn't have enough time, without significantly reducing the number of students to continue past the free trial and eventually complete the course.
 
-The unit of diversion is a cookie, although if the student enrolls in the free trial, they are tracked by user-id from that point forward. The same user-id cannot enroll in the free trial twice.
+The unit of diversion is a cookie, although if the student enrolls in the free trial, they are tracked by user-id from that point forward.
