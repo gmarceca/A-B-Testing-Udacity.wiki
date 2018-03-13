@@ -8,5 +8,4 @@ Suppose there are two options on a course overview page students can click:
 
 - **access course materials:** _Students will be able to view the videos and take the quizzes for free, but they will not receive a verified certificate._
 
-
-In this experiment we test the following change: if the student clicked "start free trial", they were asked how many hours per week will dedicate to the course. If the student indicated 5 or more, they would be taken through the checkout process as usual. Else, a warning would appear indicating that Udacity courses usually requires more time. At this point, the student would have the option to continue enrolling in the free trial, or access the course materials for free instead. This screenshot shows what the experiment looks like.
+In this experiment we tested the following change: Students who clicked "start free trial" were asked how many hours per week will dedicate to the course. If the student indicated 5 or more, they would be taken through the checkout process as usual. Else, a warning would appear indicating that courses usually requires more time. At this point, the student would have the option to continue enrolling in the free trial, or access the course materials for free instead. This screenshot shows what the experiment looks like.
