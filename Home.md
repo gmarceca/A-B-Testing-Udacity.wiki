@@ -296,3 +296,60 @@ The change in conversion rate is not statistically significant and not practical
 
 ### Sign Test
 
+The sign tests corresponds to make a binomial test. For the gross conversion we have a p value of 0.0026, which indicates statistical significance. There is a significant difference between the gross conversion of the control and experimental group.
+
+For the net conversion, the p value is 0.6776. There is no significant difference of net conversion between the control and experimental group.
+
+#### Gross conversion
+
+```bash
+control_subset$gross_conversion <- control_subset$Enrollments / control_subset$Clicks
+
+control_subset$net_conversion <- control_subset$Payments / control_subset$Clicks
+
+experiment_subset$gross_conversion <- experiment_subset$Enrollments / experiment_subset$Clicks
+
+experiment_subset$net_conversion <- experiment_subset$Payments / experiment_subset$Clicks
+
+sign_test_gross <- control_subset$gross_conversion - experiment_subset$gross_conversion
+
+ammount_plus_gross <- sum(sign_test_gross > 0)
+n <- length(sign_test_gross)
+binom.test(ammount_plus_gross, n)
+```
+```bash
+## 
+##  Exact binomial test
+## 
+## data:  ammount_plus_gross and n
+## number of successes = 19, number of trials = 23, p-value =
+## 0.002599
+## alternative hypothesis: true probability of success is not equal to 0.5
+## 95 percent confidence interval:
+##  0.6121881 0.9504924
+## sample estimates:
+## probability of success 
+##               0.826087
+
+#### Net conversion
+
+```bash
+sign_test_net <- control_subset$net_conversion - experiment_subset$net_conversion
+
+ammount_plus_net <- sum(sign_test_net > 0)
+n <- length(sign_test_net)
+binom.test(ammount_plus_net, n)
+```
+```bash
+## 
+##  Exact binomial test
+## 
+## data:  ammount_plus_net and n
+## number of successes = 13, number of trials = 23, p-value = 0.6776
+## alternative hypothesis: true probability of success is not equal to 0.5
+## 95 percent confidence interval:
+##  0.3449466 0.7680858
+## sample estimates:
+## probability of success 
+##              0.5652174
+```
