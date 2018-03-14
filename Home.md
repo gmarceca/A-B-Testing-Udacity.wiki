@@ -195,3 +195,53 @@ $`Confidence Interval`
 [1] 0.4958846 0.5041154
 ```
 And therefore same conclusion as before.
+
+#### Click-through-probability
+
+For the click through probability we need a different formula:
+
+```bash
+calculate_ci_proportion <- function(Xcont, Xexp, Ncont, Nexp, alpha=0.05, metric="invariant"){
+  #XCont - sucess on control
+  #Xexp - sucess on experiment
+  #Ncont - number of observations in control
+  #Nexp - number of observations in experiment
+  #
+  p_cont <- Xcont/Ncont
+  p_exp <- Xexp/Nexp
+  diff <- p_exp - p_cont
+  
+  if(metric == "invariant"){
+    diff_obs <- 0
+  }else if(metric == "evaluation"){
+    diff_obs <- diff
+  }else{
+    stop(paste(metric, "is not a valid value for metric. Try 'invariant' or 'evaluation'" ))
+  }
+  
+  p_pool <- (Xcont+Xexp)/(Ncont+Nexp)
+  
+  SEpool <- sqrt(p_pool * (1- p_pool) * (1/Nexp+1/Ncont))
+  
+  #alpha and z
+  alpha <- 0.05
+  z <- -qnorm(alpha/2)
+
+  #margin of error
+  margin <- z * SEpool
+  
+  CI <- c(diff_obs-margin, diff_obs+margin)
+
+  return(list("diff"=diff, "Confidence Interval"=CI))
+  
+}
+
+calculate_ci_proportion(nclicks_cont, nclicks_exp, ncookies_cont, ncookies_exp)
+```
+```bash
+$diff
+[1] 5.662709e-05 
+$`Confidence Interval`
+[1] -0.001295655  0.001295655
+```
+The observed difference is inside the confidence interval, therefore this metric also passes the sanity check.
