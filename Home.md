@@ -171,10 +171,11 @@ calculate_ci_count(ncookies_cont, ncookies_exp)
 which gives:
 
 ```bash
-$p_obs
-[1] 0.5006397 
-$`Confidence Interval`
-[1] 0.4988204 0.5011796
+## $p_obs
+## [1] 0.5006397
+## 
+## $`Confidence Interval`
+## [1] 0.4988204 0.5011796
 ```
 We see that the p_obs falls within the CI centered at the expected value of p = 0.5, so this metric passes the sanity check.
 
@@ -189,10 +190,11 @@ calculate_ci_count(nclicks_cont, nclicks_exp)
 which gives:
 
 ```bash
-$p_obs
-[1] 0.5004673 
-$`Confidence Interval`
-[1] 0.4958846 0.5041154
+## $p_obs
+## [1] 0.5004673
+## 
+## $`Confidence Interval`
+## [1] 0.4958846 0.5041154
 ```
 And therefore same conclusion as before.
 
@@ -239,10 +241,11 @@ calculate_ci_proportion <- function(Xcont, Xexp, Ncont, Nexp, alpha=0.05, metric
 calculate_ci_proportion(nclicks_cont, nclicks_exp, ncookies_cont, ncookies_exp)
 ```
 ```bash
-$diff
-[1] 5.662709e-05 
-$`Confidence Interval`
-[1] -0.001295655  0.001295655
+## $diff
+## [1] 5.662709e-05
+## 
+## $`Confidence Interval`
+## [1] -0.001295655  0.001295655
 ```
 The observed difference is inside the confidence interval, therefore this metric also passes the sanity check.
 
@@ -263,10 +266,11 @@ Nexp <- sum(experiment_subset$Clicks)
 calculate_ci_proportion(Xcont, Xexp, Ncont, Nexp, metric="evaluation")
 ```
 ```bash
-$diff
-[1] -0.02055487 
-$`Confidence Interval`
-[1] -0.02912320 -0.01198655
+## $diff
+## [1] -0.02055487
+## 
+## $`Confidence Interval`
+## [1] -0.02912320 -0.01198655
 ```
 The confidence interval puts the estimated difference lower than zero and lower than the practical significance value. The difference in gross conversion is statistically and practically significant.
 
@@ -282,9 +286,13 @@ Nexp <- sum(experiment_subset$Clicks)
 calculate_ci_proportion(Xcont, Xexp, Ncont, Nexp, metric="evaluation")
 ```
 ```bash
-$diff
-[1] -0.004873723 
-$`Confidence Interval`
-[1] -0.011604501  0.001857055
+## $diff
+## [1] -0.004873723
+## 
+## $`Confidence Interval`
+## [1] -0.011604501  0.001857055
 ```
 The change in conversion rate is not statistically significant and not practically significant. However, because the lower margin of CI is lower than the negative practical significance, there’s a chance that the net conversion may be reduced to a level that matters to the business.
+
+### Sign Test
+
