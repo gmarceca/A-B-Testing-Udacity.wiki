@@ -14,6 +14,8 @@ The hypothesis was that this might set clearer expectations for students upfront
 
 The unit of diversion is a cookie, although if the student enrolls in the free trial, they are tracked by user-id from that point forward.
 
+To view detailed instructions go to [this link](https://docs.google.com/document/u/1/d/1aCquhIqsUApgsxQ8-SQBAigFDcfWVVohLEXcV6jWbdI/pub?embedded=True)
+
 # Experiment Design
 
 ## Metric Choice
@@ -59,4 +61,60 @@ This metric represents the probability that a student who clicked will pay, give
 
 We calculate the number of clicks for 5000 cookies and replace it in the denominator of Eq.(1). We know that for 40000 cookies there are 3200 clicks, so for 5000 we estimate 400 clicks. Then, 
 
-<img src="https://latex.codecogs.com/gif.latex?SD&space;=&space;\sqrt(\frac{0.1093(1-0.1093)}{400})=0.0156" title="SD = \sqrt(\frac{0.1093(1-0.1093)}{400})=0.0156" /></a>
+<img src="https://latex.codecogs.com/gif.latex?SD_{net}&space;=&space;\sqrt(\frac{0.1093(1-0.1093)}{400})=0.0156" title="SD_{net} = \sqrt(\frac{0.1093(1-0.1093)}{400})=0.0156" /></a>
+
+
+**Gross conversion estimate:**
+
+Analogously, for this metric we have:
+
+<img src="https://latex.codecogs.com/gif.latex?P(enroll|click)=\frac{N_{enrollments}}{N_{clicks}}=0.20625" title="P(enroll|click)=\frac{N_{enrollments}}{N_{clicks}}=0.20625" /></a>
+
+Then, 
+
+<img src="https://latex.codecogs.com/gif.latex?SD_{gross}&space;=&space;\sqrt(\frac{0.20625(1-0.20625)}{400})=0.02023" title="SD_{gross} = \sqrt(\frac{0.20625(1-0.20625)}{400})=0.02023" /></a>
+
+
+**Retention estimate:**
+
+If we were chosen "retention" as evaluation metric (although it is a perfect candidate we will see later why this choice would not be convenient), here is how we compute it:
+
+<img src="https://latex.codecogs.com/gif.latex?P(pay|enroll)=\frac{N_{payments}}{N_{enrollments}}=0.53" title="P(pay|enroll)=\frac{N_{payments}}{N_{enrollments}}=0.53" /></a>
+
+Before replacing in Eq.(1), we need to calculate the number of enrollments for 5000 cookies. We know that for 40000 cookies there were 660, so for 5000 we estimate 82.5 enrollments. Then, 
+
+<img src="https://latex.codecogs.com/gif.latex?SD_{ret}&space;=&space;\sqrt(\frac{0.53(1-0.53)}{82.5})=0.05495" title="SD_{ret} = \sqrt(\frac{0.53(1-0.53)}{82.5})=0.05495" /></a>
+
+**Empirical vs Analytical estimate**
+
+For all these metrics, do we expect different results between the empirical and analytical calculations?. This will be the case if the unit of analysis differs from the unit of diversion. To figure out the unit of analysis we are using we just need to look at the denominator of each metric. For gross and net conversion this is number of cookies, so we expect in this case the empirical and analytical variances to match. But for retention, the unit of analysis is user-id, and so we expect the analytical variance to underestimate the empirical one. For more information on this effect you can look at [this paper](http://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/36500.pdf)
+
+## Sizing
+
+### Choosing Number of Samples given Power
+
+To estimate the size (number of pageviews) needed in order to see a statistical and practical significant change (if it exist), we used [this online calculator](http://www.evanmiller.org/ab-testing/sample-size.html).
+
+The confidence and power we want are:
+
+<img src="https://latex.codecogs.com/gif.latex?\alpha=0.05,\&space;\beta=0.2" title="\alpha=0.05,\ \beta=0.2" /></a>
+
+The following estimates were obtain from the calculator:
+
+Metric | Baseline conversion rate | Minimum Detectable Effect | Sample Size per variation
+-------|--------------------------|---------------------------|--------------------------
+Gross Conversion| 20.63%  | 1% | 25835
+Net Conversion | 10.931%  | 0.75% | 27413
+Retention | 53%  | 1% | 39115
+
+Now, we obtained the sample size per variation (number of cookies clicking the "Start free trial button"). In order to get number of pageviews, we need to convert it to number of users visiting the homepage. Also, we need to consider we have two groups (control and experiment) and so we need to double those amounts.
+We know that CTP and P(enroll|click) are 8% and 20.62%, so we have: 
+
+Metric | Pageviews
+-------|----------
+Gross conversion | 25835*2/0.08 = 645875
+Net Conversion | 27413*2/0.08 = 685325
+Retention | 39115*2/(0.20625 * 0.08) = 4741212
+
+Here you can see that if we had chosen retention, we would have needed 4741212 pageviews, which is a long time for an experiment. That is why we selected to use gross and net conversion metrics.
+We need then 685325 total pageviews to achieve our desired power.
