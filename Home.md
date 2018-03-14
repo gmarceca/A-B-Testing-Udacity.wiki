@@ -330,7 +330,7 @@ binom.test(ammount_plus_gross, n)
 ## sample estimates:
 ## probability of success 
 ##               0.826087
-
+```
 #### Net conversion
 
 ```bash
