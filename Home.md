@@ -40,3 +40,13 @@ Possible metrics (absolute practical significance level in parenthesis):
 - **Gross conversion:** this is sensible by definition to the change we are testing.
 
 - **Net conversion:** this is essential to track since we want to test in the end if students, after reading the warning message, find clearer expectations on the course and so reducing the number of frustrated students.
+
+## Measuring Standard Deviation
+
+[This spreadsheet](https://docs.google.com/spreadsheets/d/1MYNUtC47Pg8hdoCjOXaHqF-thheGpUshrFA21BAJnNc/edit#gid=0) contains rough estimates of the baseline values for each metric on a sample size of 40000 cookies per day.
+
+To estimate the standard deviation analytically, we first need to make an assumption on the distribution behind each metric. For the evaluation metrics considered, we can assume that they follow a binomial distribution since there are just two outcomes: students enroll after clicking "Start free trial" button or not.
+
+**Net conversion SD estimate:**
+
+This metric represents the probability that a student who clicked will pay $P(payment|click) = #payments/#clicks$
