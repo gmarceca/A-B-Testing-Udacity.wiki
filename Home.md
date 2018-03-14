@@ -245,3 +245,46 @@ $`Confidence Interval`
 [1] -0.001295655  0.001295655
 ```
 The observed difference is inside the confidence interval, therefore this metric also passes the sanity check.
+
+### Effect Size Tests
+
+#### Gross conversion
+
+```bash
+#Gross conversion
+control_subset <- control[complete.cases(control), ]
+experiment_subset <- experiment[complete.cases(experiment), ]
+
+Xcont <- sum(control_subset$Enrollments)
+Ncont <- sum(control_subset$Clicks)
+Xexp <- sum(experiment_subset$Enrollments)
+Nexp <- sum(experiment_subset$Clicks)
+
+calculate_ci_proportion(Xcont, Xexp, Ncont, Nexp, metric="evaluation")
+```
+```bash
+$diff
+[1] -0.02055487 
+$`Confidence Interval`
+[1] -0.02912320 -0.01198655
+```
+The confidence interval puts the estimated difference lower than zero and lower than the practical significance value. The difference in gross conversion is statistically and practically significant.
+
+#### Net conversion
+
+```bash
+#Net Conversion
+Xcont <- sum(control_subset$Payments)
+Ncont <- sum(control_subset$Clicks)
+Xexp <- sum(experiment_subset$Payments)
+Nexp <- sum(experiment_subset$Clicks)
+
+calculate_ci_proportion(Xcont, Xexp, Ncont, Nexp, metric="evaluation")
+```
+```bash
+$diff
+[1] -0.004873723 
+$`Confidence Interval`
+[1] -0.011604501  0.001857055
+```
+The change in conversion rate is not statistically significant and not practically significant. However, because the lower margin of CI is lower than the negative practical significance, there’s a chance that the net conversion may be reduced to a level that matters to the business.
