@@ -41,12 +41,22 @@ Possible metrics (absolute practical significance level in parenthesis):
 
 - **Net conversion:** this is essential to track since we want to test in the end if students, after reading the warning message, find clearer expectations on the course and so reducing the number of frustrated students.
 
-## Measuring Standard Deviation
+## Measuring Standard Deviation (SD)
 
 [This spreadsheet](https://docs.google.com/spreadsheets/d/1MYNUtC47Pg8hdoCjOXaHqF-thheGpUshrFA21BAJnNc/edit#gid=0) contains rough estimates of the baseline values for each metric on a sample size of 40000 cookies per day.
 
-To estimate the standard deviation analytically, we first need to make an assumption on the distribution behind each metric. For the ones considered, we can assume they follow a binomial distribution since there are just two outcomes: students enroll after clicking or not.
+To estimate the SD analytically, we first need to make an assumption on the distribution behind each metric. For the ones considered, we can assume they follow a binomial distribution since there are just two outcomes: students enroll after clicking or not.
 
-**Net conversion SD estimate:**
+The std formula for the binomial is:
 
-This metric represents the probability that a student who clicked will pay _P(payment|click) = #payments/#clicks_
+<img src="https://latex.codecogs.com/gif.latex?SD&space;=&space;\sqrt{\frac{p(1-p)}{N}}\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;\&space;(1)" title="SD = \sqrt{\frac{p(1-p)}{N}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (1)" /></a>
+
+**Net conversion estimate:**
+
+This metric represents the probability that a student who clicked will pay, given by:
+
+<img src="https://latex.codecogs.com/gif.latex?P(pay|click)=\frac{N_{payments}}{N_{clicks}}=0.1093" title="P(pay|click)=\frac{N_{payments}}{N_{clicks}}=0.1093" /></a>
+
+We calculate the number of clicks for 5000 cookies and replace it in the denominator of Eq.(1). We know that for 40000 cookies there are 3200 clicks, so for 5000 we estimate 400 clicks. Then, 
+
+<img src="https://latex.codecogs.com/gif.latex?SD&space;=&space;\sqrt(\frac{0.1093(1-0.1093)}{400})=0.0156" title="SD = \sqrt(\frac{0.1093(1-0.1093)}{400})=0.0156" /></a>
