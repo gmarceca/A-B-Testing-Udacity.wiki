@@ -45,8 +45,8 @@ Possible metrics (absolute practical significance level in parenthesis):
 
 [This spreadsheet](https://docs.google.com/spreadsheets/d/1MYNUtC47Pg8hdoCjOXaHqF-thheGpUshrFA21BAJnNc/edit#gid=0) contains rough estimates of the baseline values for each metric on a sample size of 40000 cookies per day.
 
-To estimate the standard deviation analytically, we first need to make an assumption on the distribution behind each metric. For the evaluation metrics considered, we can assume that they follow a binomial distribution since there are just two outcomes: students enroll after clicking "Start free trial" button or not.
+To estimate the standard deviation analytically, we first need to make an assumption on the distribution behind each metric. For the ones considered, we can assume they follow a binomial distribution since there are just two outcomes: students enroll after clicking or not.
 
 **Net conversion SD estimate:**
 
-This metric represents the probability that a student who clicked will pay $P(payment|click) = #payments/#clicks$
+This metric represents the probability that a student who clicked will pay _P(payment|click) = #payments/#clicks_
