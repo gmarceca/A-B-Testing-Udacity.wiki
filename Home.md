@@ -294,6 +294,21 @@ calculate_ci_proportion(Xcont, Xexp, Ncont, Nexp, metric="evaluation")
 ```
 The change in conversion rate is not statistically significant and not practically significant. However, because the lower margin of CI is lower than the negative practical significance, there’s a chance that the net conversion may be reduced to a level that matters to the business.
 
+### Tracking Multiple Metrics
+
+Suppose we have 3 metrics, each with a statistical significance of 0.05, then for all the metrics, the chance of at least one false positive (FP) is P(FP >= 1) = 1 - 0.95*0.95*0.95 = 0.143. Here we assumed independence between metrics, so in reality this is an overestimation.
+By using multiple metrics you can easier realize if a significant effect is just a statistical fluctuation, but on the other hand, the probability of FP increases as you increase the number of metrics. One way to fix this is using a higher CL for each metric (for a given overall significance). Assuming independence we compute this as follows:
+
+<img src="https://latex.codecogs.com/gif.latex?\alpha_{overall}=1-(1-\alpha_{individual})^{n}" title="\alpha_{overall}=1-(1-\alpha_{individual})^{n}" /></a>
+
+However, there is another method that people uses more in practice, which doesn't make any assumption on the correlation between metrics. This is called the **Bonferroni correction**. This is also very conservative, and guaranteed to give an overall significance at least as small as specified, i.e reducing FPs. 
+
+To calculate the individual significance level needed for an overall level you want for n metrics use the following:
+
+<img src="https://latex.codecogs.com/gif.latex?\alpha_{individual}=\frac{\alpha_{overall}}{n}" title="\alpha_{individual}=\frac{\alpha_{overall}}{n}" /></a>
+
+The disadvantage of this method is that it is too conservative for correlated metrics. The correction comes at the cost of increasing the probability of producing false negatives, i.e., reducing statistical power. In our experiment awe have correlated metrics and that's is why we decided not to use the Bonferroni corection.
+
 ### Sign Test
 
 The sign tests corresponds to make a binomial test. For the gross conversion we have a p value of 0.0026, which indicates statistical significance. There is a significant difference between the gross conversion of the control and experimental group.
@@ -353,3 +368,21 @@ binom.test(ammount_plus_net, n)
 ## probability of success 
 ##              0.5652174
 ```
+
+### Summary
+
+Requiring all metrics makes our experiment already vulnerable to type II errors, which would not be helped by using the Bonferroni correction. (Wikipedia, 2016, Davies, 2010, Discussions.udacity.com, 2016).
+
+From the effect size tests we observe a significant difference in the gross conversion and no significant difference in the net conversion. The sign tests agree with this conclusions.
+
+## Recommendation
+
+The gross conversion was reduced but the net conversion stayed the same. It seems we achieved our goal of reducing the number of students which enroll and may become frustrated and we did not reduce the number of students to continue past the free trial.
+
+However, having a look at the net conversion results, we see that the lower margin of the confidence interval is lower than the negative practical significance boundary. This means there is a chance that there is a decrease of net conversion that may be relevant to the Udacity business. Given this fact, we should be careful and make further experiments to understand if this risk is real.
+
+# References
+
+- https://zelite.github.io/Design-an-A-B-Test/
+- https://en.wikipedia.org/wiki/Bonferroni_correction
+- https://classroom.udacity.com/courses/ud257
