@@ -118,3 +118,80 @@ Retention | 39115*2/(0.20625 * 0.08) = 4741212
 
 Here you can see that if we had chosen retention, we would have needed 4741212 pageviews, which is a long time for an experiment. That is why we selected to use gross and net conversion metrics.
 We need then 685325 total pageviews to achieve our desired power.
+
+To estimate the time required to get the pageviews needed in the experiment, we need to decide first how much traffic we want to divert the population. Since we do not collect any extra sensitive data than before, it seems reasonable to use around all of our traffic to the experiment (traffic = 1). 
+Given that we have 40000 pageviews per day, then for 685325 we will need 685325/(1*40000) ~ 2.5 weeks.
+
+## Analysis
+
+The data to analyze is [here](https://docs.google.com/spreadsheets/d/1Mu5u9GrybDdska-ljPXyBjTpdZIUev_6i7t4LRDfXM8/edit#gid=154400404).
+
+Let's first load the data:
+
+```bash
+control <- read.csv("Control.csv", stringsAsFactors = FALSE)
+experiment <- read.csv("Experiment.csv", stringsAsFactors = FALSE)
+```
+
+### Sanity Checks
+We calculate the the confidence interval for counts using the following code:
+
+```bash
+#Calculate confidence interval and observed value for counts
+calculate_ci_count <- function(n_control, n_experiment, alpha=0.05, p=0.5){
+  n <- n_control + n_experiment
+  
+  z <- -qnorm(alpha/2)
+  
+  #standard error for the proportion
+  SE <- sqrt((p * (1 - p))/n)
+  #margin of error
+  margin <- SE * z
+  
+  #observed p
+  p_obs <- n_control/n
+
+
+  #Confidence interval
+  CI <- c(p - margin, p+margin)
+  return(list("p_obs"=p_obs, "Confidence Interval"=CI))
+  
+}
+```
+
+#### Number of Cookies
+
+```bash
+#expect fraction to be 0.5
+ncookies_cont <- sum(control$Pageviews)
+ncookies_exp <- sum(experiment$Pageviews)
+
+calculate_ci_count(ncookies_cont, ncookies_exp)
+```
+which gives:
+
+```bash
+$p_obs
+[1] 0.5006397 
+$`Confidence Interval`
+[1] 0.4988204 0.5011796
+```
+We see that the p_obs falls within the CI centered at the expected value of p = 0.5, so this metric passes the sanity check.
+
+#### Number of Clicks
+
+```bash
+nclicks_cont <- sum(control$Clicks)
+nclicks_exp <- sum(experiment$Clicks)
+
+calculate_ci_count(nclicks_cont, nclicks_exp)
+```
+which gives:
+
+```bash
+$p_obs
+[1] 0.5004673 
+$`Confidence Interval`
+[1] 0.4958846 0.5041154
+```
+And therefore same conclusion as before.
