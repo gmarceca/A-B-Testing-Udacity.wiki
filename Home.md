@@ -134,6 +134,7 @@ experiment <- read.csv("Experiment.csv", stringsAsFactors = FALSE)
 ```
 
 ### Sanity Checks
+We expect no differences between control and experiment groups for the invariant metrics. Here we validate this.
 We calculate the the confidence interval for counts using the following code:
 
 ```bash
